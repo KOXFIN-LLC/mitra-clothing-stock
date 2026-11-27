@@ -1,0 +1,18 @@
+{
+  "name": "mitra-inventory",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mitra Stock: designs, stock by size, orders and the shop catalogue API. Runs on Google Cloud Run / Koxfin.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "PORT=8090 node server.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@google-cloud/firestore": "^7.11.0",
+    "@google-cloud/storage": "^7.15.0",
+    "@google-cloud/vision": "^4.3.2",
+    "jsqr": "^1.4.0"
+  }
+}
