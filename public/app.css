@@ -691,3 +691,7 @@ input.tg:disabled{opacity:.45;cursor:not-allowed}
 /* logo block without the STOCK word: logo centred in the 88px band, left edge on the menu line */
 @media (min-width:861px){.side .logo{justify-content:center;padding:0 26px}.side .logo img{width:124px;display:block}}
 @media (max-width:860px){.mlogo{justify-content:center}.mlogo img{height:34px}}
+
+.dbwarn{display:flex;flex-direction:column;gap:4px;padding:12px 14px;margin:-10px 0 18px;border-radius:14px;background:#fff4e8;border:1px solid #f3d3b0;color:#7a4a17;font-size:13px}
+.dbwarn b{font-weight:600}
+.dbwarn small{font-size:11px;opacity:.75;word-break:break-word}

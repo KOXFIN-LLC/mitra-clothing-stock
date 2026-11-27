@@ -88,7 +88,13 @@ on('GET', '/api/public/orders/:no', null, async (req, m, u, url) => { // buyer c
 on('GET', '/api/public/contact', null, async () => { const s = (await db.get('settings', 'shop')) || {}; return { lineOA: s.lineOA || '', facebookPage: s.facebookPage || '' }; });
 
 // sign in
-on('GET', '/api/setup', null, async () => ({ needsOwner: !(await db.list('users')).length }));
+on('GET', '/api/setup', null, async () => {
+  try { return { needsOwner: !(await db.list('users')).length, db: db.kind }; }
+  catch (e) { // usually: Firestore has not been created in this Google Cloud project yet
+    console.error('database not reachable:', e.message);
+    throw Object.assign(new Error('DATABASE: ' + String(e.message || e).slice(0, 200)), { status: 503 });
+  }
+});
 on('POST', '/api/setup', null, async (req, m, u, url, res) => {
   if ((await db.list('users')).length) throw err(403, 'Already set up');
   const b = await json(req), email = clean(b.email, 160).toLowerCase();
