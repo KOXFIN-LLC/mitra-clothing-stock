@@ -136,7 +136,28 @@ gcloud run services update mitra-stock --region europe-west1 \
   --set-secrets LINE_CHANNEL_SECRET=mitra-line-secret:latest,LINE_ACCESS_TOKEN=mitra-line-token:latest,META_APP_SECRET=mitra-meta-secret:latest,META_PAGE_TOKEN=mitra-meta-page:latest,META_VERIFY_TOKEN=mitra-meta-verify:latest
 ```
 
-### SMS and email to buyers
+### Email (Resend): noreply@mitra.clothing
+
+Mitra Stock sends its own emails through [Resend](https://resend.com):
+
+- **Customers:** order placed, payment received, packed, shipped (with tracking), delivered, cancelled. Thai by default, English when they shopped in English. Each send is written on the order's history.
+- **Team:** a new-order alert to every owner (or `TEAM_EMAILS`), staff invites, and "Forgot password?" links.
+
+Setup:
+1. In Resend, add the domain `mitra.clothing` and copy its DNS records into Cloudflare (DNS only, grey cloud). Wait for **Verified**.
+2. Create an API key with **Sending access** for that domain only. Save it in Secret Manager as `resend-api-key`.
+3. On the Cloud Run service, add the secret as the variable `RESEND_API_KEY` and deploy.
+4. Settings → About → **Send test email**.
+
+| Variable | What it does |
+| --- | --- |
+| `RESEND_API_KEY` | Turns email on (from Secret Manager) |
+| `MAIL_FROM` | Default `Mitra Clothing <noreply@mitra.clothing>` |
+| `MAIL_REPLY_TO` | Optional: where replies go, e.g. `hello@mitra.clothing` |
+| `TEAM_EMAILS` | Optional: who gets new-order alerts, separated by `;` (default: the owners) |
+| `APP_URL` | Default `https://stock.mitra.clothing`, used in invite and reset links |
+
+### SMS and other webhooks
 
 On every order event (`order.placed`, `order.paid`, `order.packed`, `order.shipped`, `order.delivered`, `order.cancelled`) the service POSTs `{ event, order }` to `NOTIFY_WEBHOOK`. Point it at whichever SMS/email sender Mitra chooses: a small Cloud Function using ThaiBulkSMS or Twilio for SMS, and SendGrid or Gmail for email, or Sentinel. The order holds the buyer's name, phone, email, items, total and tracking number.
 

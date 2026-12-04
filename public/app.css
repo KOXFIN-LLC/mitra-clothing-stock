@@ -695,3 +695,8 @@ input.tg:disabled{opacity:.45;cursor:not-allowed}
 .dbwarn{display:flex;flex-direction:column;gap:4px;padding:12px 14px;margin:-10px 0 18px;border-radius:14px;background:#fff4e8;border:1px solid #f3d3b0;color:#7a4a17;font-size:13px}
 .dbwarn b{font-weight:600}
 .dbwarn small{font-size:11px;opacity:.75;word-break:break-word}
+
+/* forgot password, invite links, invited staff */
+.lnk{background:none;border:0;padding:4px 2px;font:inherit;color:var(--brown,#4a221c);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.sentok{padding:14px 16px;border-radius:14px;background:#eef6f1;border:1px solid #cfe5d8;color:#1f5a40;font-size:13.5px;line-height:1.55;margin:6px 0 4px}
+.rtag.inv{background:#fff4e8;color:#9a5a17}

@@ -13,11 +13,32 @@ const channels = require('./lib/channels');
 const db = require('./lib/db')();
 const files = require('./lib/files')();
 const scan = require('./lib/scan');
-const notify = async (event, order) => { // SMS / email to the buyer, through any service that takes a webhook
-  if (!process.env.NOTIFY_WEBHOOK) return;
-  try { await fetch(process.env.NOTIFY_WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event, order }), signal: AbortSignal.timeout(8000) }); } catch (e) { console.error('notify failed', e.message); }
+const mail = require('./lib/mail');
+const Emails = require('./lib/emails');
+const shopSettings = async () => (await db.get('settings', 'shop')) || {};
+const teamEmails = async s => {
+  const own = String(process.env.TEAM_EMAILS || s.teamEmails || '').split(/[,;\s]+/).filter(Boolean);
+  return own.length ? own : (await db.list('users')).filter(u => u.role === 'owner' && !u.disabled && !u.invited).map(u => u.email);
 };
-const core = Core.make({ db, files, channels, notify, rand: n => crypto.randomBytes(n).toString('hex') });
+const notify = async (event, order) => { // the buyer's email (Resend), the team's new-order alert, and any outside webhook
+  if (process.env.NOTIFY_WEBHOOK) {
+    try { await fetch(process.env.NOTIFY_WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event, order }), signal: AbortSignal.timeout(8000) }); } catch (e) { console.error('notify failed', e.message); }
+  }
+  if (!mail.on()) return;
+  try {
+    const s = await shopSettings(), kind = Emails.EVENT[event];
+    if (kind && s.emailCustomers !== false && order.customer && order.customer.email) {
+      const m = Emails.render(kind, order, { settings: s });
+      const r = await mail.send({ to: order.customer.email, ...m, tag: kind });
+      await db.update('orders', order.no, cur => !cur ? undefined : ({ ...cur, history: [...(cur.history || []), { at: now(), what: r.ok ? `Email sent to the customer: ${m.subject}` : `Email to the customer failed: ${r.error}` }] }));
+    }
+    if (event === 'order.placed') {
+      const to = await teamEmails(s);
+      if (to.length) await mail.send({ to, ...Emails.render('newOrder', order, { lang: 'en', settings: s }), tag: 'new_order' });
+    }
+  } catch (e) { console.error('order email', e); }
+};
+const core = Core.make({ db, files, channels, notify, mailOn: mail.on, rand: n => crypto.randomBytes(n).toString('hex') });
 
 const PORT = process.env.PORT || 8080;
 const PUBLIC = path.join(__dirname, 'public');
@@ -52,7 +73,7 @@ async function secret() {
   return (SECRET = s.value);
 }
 function hashPw(pw, salt = crypto.randomBytes(16).toString('hex')) { return { salt, hash: crypto.scryptSync(pw, salt, 64).toString('hex') }; }
-function checkPw(pw, u) { const h = crypto.scryptSync(pw, u.salt, 64); return crypto.timingSafeEqual(h, Buffer.from(u.hash, 'hex')); }
+function checkPw(pw, u) { if (!u.salt || !u.hash) return false; const h = crypto.scryptSync(pw, u.salt, 64); return crypto.timingSafeEqual(h, Buffer.from(u.hash, 'hex')); }
 async function signSession(email) {
   const body = Buffer.from(JSON.stringify({ e: email, x: Date.now() + 1000 * 60 * 60 * 24 * 30 })).toString('base64url');
   const sig = crypto.createHmac('sha256', await secret()).update(body).digest('base64url');
@@ -69,7 +90,7 @@ async function readSession(req) {
   return u;
 }
 const cookie = (v, maxAge) => `mitra_s=${v}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${SECURE ? '; Secure' : ''}`;
-const publicUser = u => ({ email: u.email, name: u.name, role: u.role });
+const publicUser = u => ({ email: u.email, name: u.name, role: u.role, invited: !!u.invited });
 const tries = new Map(); // login attempts per IP
 function slowDown(ip) { const t = tries.get(ip) || { n: 0, at: Date.now() }; if (Date.now() - t.at > 15 * 60e3) { t.n = 0; t.at = Date.now(); } t.n++; tries.set(ip, t); if (t.n > 10) throw err(429, 'Too many tries. Wait 15 minutes.'); }
 
@@ -112,6 +133,46 @@ on('POST', '/api/login', null, async (req, m, u, url, res) => {
   res.setHeader('Set-Cookie', cookie(await signSession(user.email), 60 * 60 * 24 * 30));
   return publicUser(user);
 });
+// one-time links for invites (48 h) and password resets (1 h); only a hash of the link is stored
+const STOCK_URL = () => (process.env.APP_URL || 'https://stock.mitra.clothing').replace(/\/$/, '');
+const tokenId = t => crypto.createHash('sha256').update(String(t)).digest('hex');
+async function makeLink(email, kind) {
+  const t = crypto.randomBytes(24).toString('base64url');
+  await db.set('tokens', tokenId(t), { email, kind, exp: Date.now() + (kind === 'invite' ? 48 : 1) * 3600e3 });
+  return `${STOCK_URL()}/#/${kind === 'invite' ? 'welcome' : 'reset'}/${t}`;
+}
+async function readToken(t) {
+  const rec = t && (await db.get('tokens', tokenId(t)));
+  if (!rec || rec.exp < Date.now()) throw err(410, 'This link has expired or was already used. Ask for a new one.');
+  const user = await db.get('users', rec.email); if (!user || user.disabled) throw err(410, 'This account is no longer active');
+  return { rec, user };
+}
+async function sendInvite(user, by, lang) {
+  const link = await makeLink(user.email, 'invite');
+  const role = lang === 'en' ? (user.role === 'owner' ? 'Owner' : 'Staff') : (user.role === 'owner' ? 'เจ้าของร้าน' : 'พนักงาน');
+  return mail.send({ to: user.email, ...Emails.render('invite', { name: user.name || user.email, email: user.email, role, by: by.name || by.email, link }, { lang }), tag: 'invite' });
+}
+on('POST', '/api/forgot', null, async req => {
+  slowDown(String(req.headers['x-forwarded-for'] || req.socket.remoteAddress).split(',')[0].trim());
+  const b = await json(req), user = await db.get('users', clean(b.email, 160).toLowerCase());
+  if (!mail.on()) throw err(503, 'Email is not set up yet. Ask the shop owner to reset your password.');
+  if (user && !user.disabled) { // same answer either way, so nobody can test which emails are on the team
+    const link = await makeLink(user.email, user.invited ? 'invite' : 'reset');
+    await mail.send({ to: user.email, ...Emails.render('reset', { email: user.email, link }, { lang: b.lang === 'en' ? 'en' : 'th' }), tag: 'reset' });
+  }
+  return { ok: true };
+});
+on('GET', '/api/token/:t', null, async (req, m) => { const { rec, user } = await readToken(m.t); return { kind: rec.kind, email: user.email, name: user.name }; });
+on('POST', '/api/token/:t', null, async (req, m, u, url, res) => {
+  slowDown(String(req.headers['x-forwarded-for'] || req.socket.remoteAddress).split(',')[0].trim());
+  const { rec, user } = await readToken(m.t), b = await json(req);
+  if (String(b.password || '').length < 8) throw err(400, 'Use at least 8 characters');
+  await db.update('users', user.email, cur => ({ ...cur, ...hashPw(String(b.password)), invited: false }));
+  await db.del('tokens', tokenId(m.t));
+  await core.audit({ email: user.email, name: user.name }, rec.kind === 'invite' ? 'user.joined' : 'user.password', user.email, rec.kind === 'invite' ? 'Accepted the invite and set a password' : 'Reset password by email');
+  res.setHeader('Set-Cookie', cookie(await signSession(user.email), 60 * 60 * 24 * 30));
+  return publicUser({ ...user, invited: false });
+});
 on('POST', '/api/logout', null, async (req, m, u, url, res) => { res.setHeader('Set-Cookie', cookie('', 0)); return { ok: true }; });
 on('GET', '/api/me', 'staff', async (req, m, u) => publicUser(u));
 
@@ -131,11 +192,29 @@ on('POST', '/api/scan', 'staff', async req => {
 // team & settings (owner)
 on('GET', '/api/users', 'owner', async () => (await db.list('users')).map(publicUser));
 on('POST', '/api/users', 'owner', async (req, m, me) => {
-  const b = await json(req), email = clean(b.email, 160).toLowerCase();
-  if (!/^\S+@\S+\.\S+$/.test(email) || String(b.password || '').length < 8) throw err(400, 'Enter an email and a password of at least 8 characters');
+  const b = await json(req), email = clean(b.email, 160).toLowerCase(), pw = String(b.password || '');
+  if (!/^\S+@\S+\.\S+$/.test(email)) throw err(400, 'Enter a valid email');
+  if (pw && pw.length < 8) throw err(400, 'Use a password of at least 8 characters, or leave it empty to send an email invite');
+  if (!pw && !mail.on()) throw err(400, 'Email is not set up yet, so give this person a password');
   if (await db.get('users', email)) throw err(409, 'That person is already on the team');
-  const user = { email, name: clean(b.name, 80), role: b.role === 'owner' ? 'owner' : 'staff', ...hashPw(String(b.password)), createdAt: now() };
-  await db.set('users', email, user); await core.audit(me, 'user.add', email, `Added ${user.name || email} as ${user.role}`); return publicUser(user);
+  const user = { email, name: clean(b.name, 80), role: b.role === 'owner' ? 'owner' : 'staff', ...(pw ? hashPw(pw) : { invited: true }), createdAt: now() };
+  await db.set('users', email, user);
+  let sent = null; if (!pw) sent = await sendInvite(user, me, b.lang === 'en' ? 'en' : 'th');
+  await core.audit(me, 'user.add', email, `Added ${user.name || email} as ${user.role}${pw ? '' : ' (email invite)'}`);
+  return { ...publicUser(user), emailed: sent ? sent.ok : undefined, emailError: sent && !sent.ok ? sent.error : undefined };
+});
+on('POST', '/api/users/:email/invite', 'owner', async (req, m, me) => {
+  const user = await db.get('users', decodeURIComponent(m.email)); if (!user) throw err(404, 'Not on the team');
+  const b = await json(req), r = await sendInvite(user, me, b.lang === 'en' ? 'en' : 'th');
+  if (!r.ok) throw err(502, r.error); return { ok: true };
+});
+on('POST', '/api/test-email', 'owner', async (req, m, me) => { // sends sample order emails to the owner, to check Resend works
+  if (!mail.on()) throw err(400, 'Add RESEND_API_KEY to the Cloud Run service first');
+  const b = await json(req), lang = b.lang === 'en' ? 'en' : 'th', s = await shopSettings();
+  const sample = { no: 'MT000000-TEST', lang, lines: [{ code: 'PO-000-00', size: 'M', qty: 1, price: 2490, name: 'Sample hand-embroidered dress', name_th: 'เดรสปักมือ (ตัวอย่าง)', image: null }], subtotal: 2490, shipping: 0, total: 2490,
+    delivery: 'standard', method: 'promptpay', payment: 'paid', status: 'shipped', tracking: 'TEST123456TH', carrier: 'thailandpost', customer: { name: me.name || 'Mitra', phone: '0800000000', email: me.email, address: 'Sample address, Bangkok 10110' } };
+  const r = await mail.send({ to: me.email, ...Emails.render(b.kind && Emails.KINDS.includes(b.kind) ? b.kind : 'shipped', sample, { lang, settings: s }), tag: 'test' });
+  if (!r.ok) throw err(502, r.error); return { ok: true, to: me.email };
 });
 on('DELETE', '/api/users/:email', 'owner', async (req, m, u) => {
   const email = decodeURIComponent(m.email); if (email === u.email) throw err(400, "You can't remove yourself");

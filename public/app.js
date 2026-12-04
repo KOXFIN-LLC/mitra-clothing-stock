@@ -39,7 +39,7 @@ const W = {
     expressFee: 'ค่าส่งด่วน (บาท)', ppName: 'ชื่อบัญชีพร้อมเพย์', social: 'ช่องทางแชตและโซเชียล', lineOA: 'LINE OA ID (เช่น @mitra)', fbPage: 'Facebook Page (ชื่อเพจหรือลิงก์)', autoNotify: 'แจ้งลูกค้าอัตโนมัติ', autoNotifySub: 'เมื่อกดชำระแล้ว แพ็กแล้ว ส่งแล้ว ระบบส่งข้อความทาง LINE / Messenger ให้เอง', connected: 'เชื่อมแล้ว', notConn: 'ยังไม่เชื่อม',
     changePw: 'เปลี่ยนรหัสผ่าน', currentPw: 'รหัสผ่านปัจจุบัน', newPw: 'รหัสผ่านใหม่ (อย่างน้อย 8 ตัว)',
     lang: 'EN', none: '—',
-    dbHead: 'ยังเชื่อมฐานข้อมูลไม่ได้', dbBody: 'เปิด Firestore (Native mode) ในโปรเจกต์ Google Cloud เดียวกับ Cloud Run แล้วรีเฟรชหน้านี้', lgHead: 'ระบบสต็อกของ Mitra', lgSubHead: 'สินค้า สต็อก คำสั่งซื้อ และแชตลูกค้า ในที่เดียว', lgB1: 'สแกนป้าย QR เพื่อรับเข้า ขาย และแพ็ก', lgB2: 'สต็อกตรงกับหน้าเว็บตลอดเวลา', lgB3: 'แจ้งลูกค้าทาง LINE และ Messenger', lgWelcome: 'ยินดีต้อนรับกลับมา', lgSignSub: 'เข้าสู่ระบบด้วยบัญชีทีมงานของคุณ', lgShow: 'แสดงรหัสผ่าน', lgNote: 'ลืมรหัสผ่าน? ติดต่อเจ้าของร้านเพื่อตั้งรหัสใหม่',
+    dbHead: 'ยังเชื่อมฐานข้อมูลไม่ได้', dbBody: 'เปิด Firestore (Native mode) ในโปรเจกต์ Google Cloud เดียวกับ Cloud Run แล้วรีเฟรชหน้านี้', lgHead: 'ระบบสต็อกของ Mitra', lgSubHead: 'สินค้า สต็อก คำสั่งซื้อ และแชตลูกค้า ในที่เดียว', lgB1: 'สแกนป้าย QR เพื่อรับเข้า ขาย และแพ็ก', lgB2: 'สต็อกตรงกับหน้าเว็บตลอดเวลา', lgB3: 'แจ้งลูกค้าทาง LINE และ Messenger', lgWelcome: 'ยินดีต้อนรับกลับมา', lgSignSub: 'เข้าสู่ระบบด้วยบัญชีทีมงานของคุณ', lgShow: 'แสดงรหัสผ่าน', lgNote: 'ลืมรหัสผ่าน?', fgHead: 'ลืมรหัสผ่าน', fgSub: 'ใส่อีเมลทีมงานของคุณ เราจะส่งลิงก์ตั้งรหัสผ่านใหม่ให้', fgSend: 'ส่งลิงก์', fgSent: 'ถ้าอีเมลนี้อยู่ในทีม เราส่งลิงก์ไปให้แล้ว ตรวจกล่องจดหมาย (และโฟลเดอร์สแปม) ได้เลยค่ะ', fgBack: 'กลับไปหน้าเข้าสู่ระบบ', tkInvite: 'ยินดีต้อนรับสู่ Mitra Stock', tkInviteSub: 'ตั้งรหัสผ่านสำหรับ', tkReset: 'ตั้งรหัสผ่านใหม่', tkResetSub: 'รหัสผ่านใหม่สำหรับ', tkNew: 'รหัสผ่านใหม่ (อย่างน้อย 8 ตัว)', tkSave: 'บันทึกและเข้าสู่ระบบ', pwOpt: 'รหัสผ่าน (ไม่บังคับ)', pwOptPh: 'เว้นว่างเพื่อส่งคำเชิญทางอีเมล', invited: 'รอตอบรับ', inviteSent: 'ส่งคำเชิญทางอีเมลแล้ว', resend: 'ส่งคำเชิญอีกครั้ง', stEmail: 'อีเมลอัตโนมัติ', stEmailOn: 'เชื่อม Resend แล้ว · ส่งจาก noreply@mitra.clothing', stEmailOff: 'ยังไม่ได้ตั้งค่า · เพิ่ม RESEND_API_KEY ใน Cloud Run', stEmailTest: 'ส่งอีเมลทดสอบ', stEmailSent: 'ส่งอีเมลทดสอบไปที่',
     stAccount: 'บัญชีของฉัน', stGeneral: 'ทั่วไป', stScanning: 'การสแกน', stShop: 'ร้านค้า', stChannels: 'แชตและโซเชียล', stAbout: 'เกี่ยวกับแอป', stLang: 'ภาษา', stLangSub: 'ภาษาของแอปในเครื่องนี้', stLabelSize: 'ขนาดป้ายเริ่มต้น', stLabelSizeSub: 'ใช้ตอนสร้างป้าย QR (มม.)', stSound: 'เสียงเมื่อสแกน', stSoundSub: 'เสียงบี๊บเมื่ออ่านป้ายได้', stVibrate: 'สั่นเมื่อสแกน', stVibrateSub: 'มือถือสั่นเบา ๆ เมื่ออ่านป้ายได้', stTest: 'ทดสอบ', stTestSub: 'ลองฟังเสียงและการสั่น', stTestBtn: 'ทดสอบ', saveSettings: 'บันทึกการตั้งค่าร้าน', stDemo: 'โหมดเดโม', stLive: 'ใช้งานจริง', stHelp: 'ต้องการความช่วยเหลือ?', stHelpSub: 'ดูคู่มือการตั้งค่าใน README หรือติดต่อผู้ดูแลระบบ',
     lgTitle: 'สร้างป้าย QR', lgSub: 'QR แต่ละอันไม่ซ้ำกัน ผูกกับรหัสและไซซ์ ถ้าเปลี่ยนรหัส ป้ายเก่ายังพาไปที่สินค้าเดิม', lgPick: 'เลือกสินค้า', lgAll: 'เลือกทั้งหมด', lgNone: 'ไม่เลือก', lgCopies: 'จำนวนป้าย', lgOne: '1 ต่อไซซ์', lgStock: 'ตามสต็อก', lgCustom: 'กำหนดเอง', lgSize: 'ขนาดป้าย', lgShow: 'แสดงบนป้าย', lgName: 'ชื่อ', lgPrice: 'ราคา', lgMake: n => `สร้างป้าย ${n} ใบ`, lgPrint: 'พิมพ์', lgPreview: 'ตัวอย่างก่อนพิมพ์', lgA4: 'A4 (3×8)', lgCount: n => `${n} ป้าย`, lgSizes: 'ไซซ์',
     lgAll2: 'ทุกการแก้ไข', lgProducts: 'สินค้า', lgStockK: 'สต็อก', lgOrders: 'คำสั่งซื้อ', lgTeam: 'ทีมและตั้งค่า', noLog: 'ยังไม่มีการแก้ไข', today: 'วันนี้', yesterday: 'เมื่อวาน', by: 'โดย',
@@ -71,7 +71,7 @@ const W = {
     expressFee: 'Express delivery fee (THB)', ppName: 'PromptPay account name', social: 'Chat and social', lineOA: 'LINE OA ID (e.g. @mitra)', fbPage: 'Facebook Page (name or link)', autoNotify: 'Tell customers automatically', autoNotifySub: 'When an order is marked paid, packed or shipped, a message goes out on LINE / Messenger', connected: 'Connected', notConn: 'Not connected',
     changePw: 'Change password', currentPw: 'Current password', newPw: 'New password (8+ characters)',
     lang: 'ไทย', none: '—',
-    dbHead: 'The database is not connected yet', dbBody: 'Create a Firestore database (Native mode) in the same Google Cloud project as this Cloud Run service, then refresh this page.', lgHead: 'Mitra’s stock room', lgSubHead: 'Products, stock, orders and customer chats in one place', lgB1: 'Scan QR labels to receive, sell and pack', lgB2: 'Stock always matches the website', lgB3: 'Tell customers on LINE and Messenger', lgWelcome: 'Welcome back', lgSignSub: 'Sign in with your team account', lgShow: 'Show password', lgNote: 'Forgot your password? Ask the shop owner to set a new one.',
+    dbHead: 'The database is not connected yet', dbBody: 'Create a Firestore database (Native mode) in the same Google Cloud project as this Cloud Run service, then refresh this page.', lgHead: 'Mitra’s stock room', lgSubHead: 'Products, stock, orders and customer chats in one place', lgB1: 'Scan QR labels to receive, sell and pack', lgB2: 'Stock always matches the website', lgB3: 'Tell customers on LINE and Messenger', lgWelcome: 'Welcome back', lgSignSub: 'Sign in with your team account', lgShow: 'Show password', lgNote: 'Forgot password?', fgHead: 'Forgot password', fgSub: 'Enter your team email and we’ll send you a link to set a new password.', fgSend: 'Send link', fgSent: 'If that email is on the team, a link is on its way. Check your inbox (and spam).', fgBack: 'Back to sign in', tkInvite: 'Welcome to Mitra Stock', tkInviteSub: 'Choose a password for', tkReset: 'Set a new password', tkResetSub: 'New password for', tkNew: 'New password (8 characters or more)', tkSave: 'Save and sign in', pwOpt: 'Password (optional)', pwOptPh: 'Leave empty to email an invite', invited: 'Invited', inviteSent: 'Invite emailed', resend: 'Resend invite', stEmail: 'Automatic emails', stEmailOn: 'Connected to Resend · sent from noreply@mitra.clothing', stEmailOff: 'Not set up · add RESEND_API_KEY in Cloud Run', stEmailTest: 'Send test email', stEmailSent: 'Test email sent to',
     stAccount: 'My account', stGeneral: 'General', stScanning: 'Scanning', stShop: 'Shop', stChannels: 'Chats & social', stAbout: 'About', stLang: 'Language', stLangSub: 'The app language on this device', stLabelSize: 'Default label size', stLabelSizeSub: 'Used when making QR labels (mm)', stSound: 'Scan sound', stSoundSub: 'A beep when a label is read', stVibrate: 'Scan vibration', stVibrateSub: 'A light buzz when a label is read', stTest: 'Test', stTestSub: 'Hear and feel the scan signal', stTestBtn: 'Test', saveSettings: 'Save shop settings', stDemo: 'Demo mode', stLive: 'Live', stHelp: 'Need help?', stHelpSub: 'See the setup guide in the README, or contact your admin',
     lgTitle: 'Make QR labels', lgSub: 'Every QR is unique to its code and size. If a code changes, old labels still open the right product.', lgPick: 'Choose products', lgAll: 'Select all', lgNone: 'Clear', lgCopies: 'How many', lgOne: '1 per size', lgStock: 'Match stock', lgCustom: 'Custom', lgSize: 'Label size', lgShow: 'Show on label', lgName: 'Name', lgPrice: 'Price', lgMake: n => `Make ${n} labels`, lgPrint: 'Print', lgPreview: 'Preview', lgA4: 'A4 (3×8)', lgCount: n => `${n} labels`, lgSizes: 'Sizes',
     lgAll2: 'Everything', lgProducts: 'Products', lgStockK: 'Stock', lgOrders: 'Orders', lgTeam: 'Team & settings', noLog: 'No changes yet', today: 'Today', yesterday: 'Yesterday', by: 'by',
@@ -166,6 +166,7 @@ async function boot() {
 }
 async function route() {
   clearInterval(viewTimer); stopCam();
+  { const m = location.hash.match(/^#\/(welcome|reset)\/([\w-]+)/); if (m) return renderToken(m[1], m[2]); }
   if (!ME) return renderLogin();
   const parts = location.hash.slice(2).split('/').map(decodeURIComponent), [view, arg, arg2] = parts;
   const v = view || 'home';
@@ -242,7 +243,7 @@ async function renderLogin() {
         <div class="f"><label>${t('password')}</label><div class="ifield">${icL}<input name="password" type="password" autocomplete="${setup ? 'new-password' : 'current-password'}" minlength="8" required><button type="button" class="peek" aria-label="${t('lgShow')}">${eye}</button></div></div>
         <div class="err" role="alert"></div>
         <button class="btn block lgo">${setup ? t('create') : t('signin')}</button>
-        <p class="lnote">${t('lgNote')}</p>
+        ${setup ? '' : `<p class="lnote"><button type="button" class="lnk" id="fgo">${t('lgNote')}</button></p>`}
       </form>
       <small class="lurl">stock.mitra.clothing</small>
     </main>
@@ -252,6 +253,44 @@ async function renderLogin() {
   $('form').onsubmit = async e => {
     e.preventDefault(); const b = Object.fromEntries(new FormData(e.target));
     try { ME = await api(setup ? '/setup' : '/login', { method: 'POST', body: b }); META = await api('/meta'); route(); }
+    catch (er) { $('.err').textContent = er.message; }
+  };
+  if ($('#fgo')) $('#fgo').onclick = () => {
+    const em = $('.login2 input[name=email]').value;
+    $('.lform form').outerHTML = `<form autocomplete="on" id="fgForm"><h2>${t('fgHead')}</h2><p class="sub">${t('fgSub')}</p>
+      <div class="f"><label>${t('email')}</label><div class="ifield">${icM}<input name="email" type="email" autocomplete="username" placeholder="name@mitra.clothing" value="${esc(em)}" required></div></div>
+      <div class="err" role="alert"></div><button class="btn block lgo">${t('fgSend')}</button>
+      <p class="lnote"><button type="button" class="lnk" id="fgBack">${t('fgBack')}</button></p></form>`;
+    $('#fgBack').onclick = () => renderLogin();
+    $('#fgForm').onsubmit = async e => {
+      e.preventDefault(); const b = Object.fromEntries(new FormData(e.target));
+      try { await api('/forgot', { method: 'POST', body: { ...b, lang: LANG } }); $('#fgForm').innerHTML = `<h2>${t('fgHead')}</h2><div class="sentok">${t('fgSent')}</div><p class="lnote"><button type="button" class="lnk" id="fgBack2">${t('fgBack')}</button></p>`; $('#fgBack2').onclick = () => renderLogin(); }
+      catch (er) { $('.err').textContent = er.message; }
+    };
+  };
+}
+
+/* ---------------- invite and password-reset links ---------------- */
+async function renderToken(kind, tok) {
+  let info = null, bad = ''; try { info = await api('/token/' + encodeURIComponent(tok)); } catch (e) { bad = e.message; }
+  const icL = sv('<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>');
+  const inv = info ? info.kind === 'invite' : kind === 'welcome';
+  app.innerHTML = `<div class="login2">
+    <aside class="lbrand"><img class="lbLogo" src="brand/mitra-logo-640.webp" alt="mitra">
+      <div class="lmid"><span class="lkick">${t('stockApp')}</span><h1>${t('lgHead')}</h1><p>${t('lgSubHead')}</p></div>
+      <small class="lfoot">© ${new Date().getFullYear()} Mitra · Est. 1997</small></aside>
+    <main class="lform"><div class="ltop"><img class="lmob" src="brand/mitra-logo-640.webp" alt="mitra">${langSw()}</div>
+      <form><h2>${inv ? t('tkInvite') : t('tkReset')}</h2>
+        ${info ? `<p class="sub">${inv ? t('tkInviteSub') : t('tkResetSub')} <b>${esc(info.email)}</b></p>
+        <div class="f"><label>${t('tkNew')}</label><div class="ifield">${icL}<input name="password" type="password" autocomplete="new-password" minlength="8" required autofocus></div></div>
+        <div class="err" role="alert"></div><button class="btn block lgo">${t('tkSave')}</button>`
+        : `<div class="dbwarn"><b>${esc(bad)}</b></div><p class="lnote"><button type="button" class="lnk" id="tkBack">${t('fgBack')}</button></p>`}
+      </form><small class="lurl">stock.mitra.clothing</small></main></div>`;
+  $('[data-lang]').onclick = () => { LANG = LANG === 'th' ? 'en' : 'th'; localStorage.setItem('mitraStockLang', LANG); renderToken(kind, tok); };
+  if (!info) { $('#tkBack').onclick = () => { history.replaceState(null, '', location.pathname); renderLogin(); }; return; }
+  $('form').onsubmit = async e => {
+    e.preventDefault(); const b = Object.fromEntries(new FormData(e.target));
+    try { ME = await api('/token/' + encodeURIComponent(tok), { method: 'POST', body: b }); META = await api('/meta'); history.replaceState(null, '', location.pathname + '#/home'); route(); }
     catch (er) { $('.err').textContent = er.message; }
   };
 }
@@ -853,18 +892,20 @@ async function viewSettings(main) {
       <div class="ssave"><button class="btn" id="setSave">${t('saveSettings')}</button></div>
       </form>
       <section id="s-team"><h2>${t('team')}</h2><div class="scard">
-        ${users.map(u => `<div class="urow"><span class="av">${esc((u.name || u.email)[0].toUpperCase())}</span><div style="flex:1;min-width:0"><b>${esc(u.name || u.email)}</b><div class="muted" style="font-size:12.5px">${esc(u.email)}</div></div><span class="rtag ${u.role}">${t(u.role)}</span>${u.email !== ME.email ? `<button class="btn bad sm" data-rm="${esc(u.email)}">${t('remove')}</button>` : ''}</div>`).join('')}
+        ${users.map(u => `<div class="urow"><span class="av">${esc((u.name || u.email)[0].toUpperCase())}</span><div style="flex:1;min-width:0"><b>${esc(u.name || u.email)}</b><div class="muted" style="font-size:12.5px">${esc(u.email)}</div></div>${u.invited ? `<span class="rtag inv">${t('invited')}</span>${META.mail ? `<button class="btn ghost sm" data-inv="${esc(u.email)}">${t('resend')}</button>` : ''}` : ''}<span class="rtag ${u.role}">${t(u.role)}</span>${u.email !== ME.email ? `<button class="btn bad sm" data-rm="${esc(u.email)}">${t('remove')}</button>` : ''}</div>`).join('')}
         <details class="addu"><summary>${I.plus}${t('addStaff')}</summary>
         <form id="addU"><p class="muted" style="font-size:12.5px;margin:6px 0 12px">${t('staffNote')}</p><div class="two"><div class="f"><label>${t('name')}</label><input name="name" required></div><div class="f"><label>${t('email')}</label><input name="email" type="email" required></div></div>
-        <div class="two"><div class="f"><label>${t('password')}</label><input name="password" type="text" minlength="8" required autocomplete="new-password"></div><div class="f"><label>${t('role')}</label><select name="role"><option value="staff">${t('staff')}</option><option value="owner">${t('owner')}</option></select></div></div>
+        <div class="two"><div class="f"><label>${META.mail ? t('pwOpt') : t('password')}</label><input name="password" type="text" minlength="8" ${META.mail ? `placeholder="${t('pwOptPh')}"` : 'required'} autocomplete="new-password"></div><div class="f"><label>${t('role')}</label><select name="role"><option value="staff">${t('staff')}</option><option value="owner">${t('owner')}</option></select></div></div>
         <button class="btn sm">${I.plus}${t('addStaff')}</button></form></details>
       </div></section>` : ''}
       <section id="s-about"><h2>${t('stAbout')}</h2><div class="scard">
         ${row('Mitra Stock', 'stock.mitra.clothing', `<span class="muted" style="font-size:12.5px">v2 · ${window.MitraDemo ? t('stDemo') : t('stLive')}</span>`)}
+        ${owner ? row(t('stEmail'), META.mail ? t('stEmailOn') : t('stEmailOff'), META.mail ? `<button class="btn ghost sm" id="testMail">${t('stEmailTest')}</button>` : `<span class="rtag inv">Off</span>`) : ''}
         ${row(t('stHelp'), t('stHelpSub'), '')}
       </div></section>
     </div>
   </div>`;
+  if ($('#testMail')) $('#testMail').onclick = async () => { try { const r = await api('/test-email', { method: 'POST', body: { lang: LANG } }); toast(t('stEmailSent') + ' ' + r.to); } catch (er) { fail(er); } };
   // jump between sections
   main.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => { main.querySelectorAll('[data-sec]').forEach(x => x.classList.toggle('on', x === b)); document.getElementById('s-' + b.dataset.sec).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   // language
@@ -878,7 +919,8 @@ async function viewSettings(main) {
   if (owner) {
     $('#setF').onsubmit = async e => { e.preventDefault(); const b = Object.fromEntries(new FormData(e.target)); b.autoNotify = $('#sAuto').checked; try { await api('/settings', { method: 'PUT', body: b }); toast(t('saved')); } catch (er) { fail(er); } };
     $('#sAuto').onchange = () => $('#setF').requestSubmit();
-    $('#addU').onsubmit = async e => { e.preventDefault(); try { await api('/users', { method: 'POST', body: Object.fromEntries(new FormData(e.target)) }); toast(t('saved')); viewSettings(main); } catch (er) { fail(er); } };
+    $('#addU').onsubmit = async e => { e.preventDefault(); try { const r = await api('/users', { method: 'POST', body: { ...Object.fromEntries(new FormData(e.target)), lang: LANG } }); if (r.emailError) toast(r.emailError, true); else toast(r.emailed ? t('inviteSent') : t('saved')); viewSettings(main); } catch (er) { fail(er); } };
+    main.querySelectorAll('[data-inv]').forEach(b => b.onclick = async () => { try { await api('/users/' + encodeURIComponent(b.dataset.inv) + '/invite', { method: 'POST', body: { lang: LANG } }); toast(t('inviteSent')); } catch (er) { fail(er); } });
     main.querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => { if (!confirm(t('remove') + ' ' + b.dataset.rm + '?')) return; try { await api('/users/' + encodeURIComponent(b.dataset.rm), { method: 'DELETE' }); viewSettings(main); } catch (er) { fail(er); } });
   }
 }
