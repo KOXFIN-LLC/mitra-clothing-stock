@@ -213,8 +213,9 @@ on('POST', '/api/test-email', 'owner', async (req, m, me) => { // sends sample o
   const b = await json(req), lang = b.lang === 'en' ? 'en' : 'th', s = await shopSettings();
   const sample = { no: 'MT000000-TEST', lang, lines: [{ code: 'PO-000-00', size: 'M', qty: 1, price: 2490, name: 'Sample hand-embroidered dress', name_th: 'เดรสปักมือ (ตัวอย่าง)', image: null }], subtotal: 2490, shipping: 0, total: 2490,
     delivery: 'standard', method: 'promptpay', payment: 'paid', status: 'shipped', tracking: 'TEST123456TH', carrier: 'thailandpost', customer: { name: me.name || 'Mitra', phone: '0800000000', email: me.email, address: 'Sample address, Bangkok 10110' } };
-  const r = await mail.send({ to: me.email, ...Emails.render(b.kind && Emails.KINDS.includes(b.kind) ? b.kind : 'shipped', sample, { lang, settings: s }), tag: 'test' });
-  if (!r.ok) throw err(502, r.error); return { ok: true, to: me.email };
+  const to = /^\S+@\S+\.\S+$/.test(clean(b.to, 160)) ? clean(b.to, 160) : me.email; // the owner can send a sample to any address
+  const r = await mail.send({ to, ...Emails.render(b.kind && Emails.KINDS.includes(b.kind) && !['invite', 'reset'].includes(b.kind) ? b.kind : 'shipped', sample, { lang, settings: s }), tag: 'test' });
+  if (!r.ok) throw err(502, r.error); return { ok: true, to };
 });
 on('DELETE', '/api/users/:email', 'owner', async (req, m, u) => {
   const email = decodeURIComponent(m.email); if (email === u.email) throw err(400, "You can't remove yourself");
