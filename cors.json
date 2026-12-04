@@ -1,6 +1,6 @@
 [
   {
-    "origin": ["https://admin.mitra.clothing"],
+    "origin": ["https://stock.mitra.clothing"],
     "method": ["PUT"],
     "responseHeader": ["Content-Type"],
     "maxAgeSeconds": 3600

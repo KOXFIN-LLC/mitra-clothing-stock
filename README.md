@@ -1,4 +1,4 @@
-# Mitra Stock — inventory for admin.mitra.clothing
+# Mitra Stock — inventory for stock.mitra.clothing
 
 One small service that runs on **Google Cloud Run** (and later Koxfin, same container):
 
@@ -24,7 +24,7 @@ Data lives in **Firestore**, photos and videos in **Cloud Storage**, and codes i
 - **Scanning (any phone).**
   - The Scan button reads Mitra QR labels live from the camera: the browser's own reader where it has one, otherwise jsQR (bundled from npm and served at `/vendor/jsQR.js`). It works in iPhone Safari and on every Android browser. Torch button, beep and vibration.
   - **Only Mitra labels are accepted.** Any other QR shows "Not a Mitra label" and changes nothing.
-  - The phone's own camera (iPhone Camera, Android Camera or Google Lens) opens a label too. Each QR is a link `https://admin.mitra.clothing/s/PO-765-11/M` that lands on that item.
+  - The phone's own camera (iPhone Camera, Android Camera or Google Lens) opens a label too. Each QR is a link `https://stock.mitra.clothing/s/PO-765-11/M` that lands on that item.
   - After a scan, the item screen shows the stock per size with one-tap +1 received, −1 sold in store, −1 damaged and a recount, plus the open orders waiting for that piece.
   - **Pack by scanning:** open an order → *Pack by scanning*, then scan each piece. A wrong piece is refused. When the last piece is scanned, the order becomes *packed* and the customer is told on LINE or Messenger.
   - No QR? Photograph the pattern paper and Cloud Vision reads the code. You can always type it instead.
@@ -78,20 +78,20 @@ openssl rand -hex 32 | gcloud secrets create mitra-session --data-file=-
 gcloud secrets add-iam-policy-binding mitra-session --member=serviceAccount:$SA --role=roles/secretmanager.secretAccessor
 
 # 5. Deploy (builds the Dockerfile in the cloud)
-gcloud run deploy mitra-stock --source . --region asia-southeast1 --service-account $SA --allow-unauthenticated \
+gcloud run deploy mitra-stock --source . --region europe-west1 --service-account $SA --allow-unauthenticated \
   --set-env-vars NODE_ENV=production,FIRESTORE=1,BUCKET=mitra-media,VISION=1,SHOP_ORIGINS=https://mitra.clothing;https://www.mitra.clothing,OWNER_EMAIL=owner@mitra.clothing \
   --set-secrets SESSION_SECRET=mitra-session:latest --min-instances 0 --max-instances 3 --memory 512Mi
 ```
 
-### admin.mitra.clothing
+### stock.mitra.clothing
 
 ```bash
-gcloud beta run domain-mappings create --service mitra-stock --domain admin.mitra.clothing --region asia-southeast1
+gcloud beta run domain-mappings create --service mitra-stock --domain stock.mitra.clothing --region europe-west1
 ```
 
 Then add the DNS record it prints (a CNAME to `ghs.googlehosted.com`) at the domain registrar. HTTPS is set up automatically. If domain mapping isn't available in the region, put a Google Cloud load balancer with a serverless NEG in front instead.
 
-Then open https://admin.mitra.clothing and create the owner account. Only `OWNER_EMAIL` can do this, and only once.
+Then open https://stock.mitra.clothing and create the owner account. Only `OWNER_EMAIL` can do this, and only once.
 
 ### Settings (environment variables)
 
@@ -113,7 +113,7 @@ Then open https://admin.mitra.clothing and create the owner account. Only `OWNER
 
 1. In the [LINE Developers console](https://developers.line.biz/console/), open (or create) the **Messaging API** channel of Mitra's LINE OA.
 2. Copy the **Channel secret** to `LINE_CHANNEL_SECRET`. Issue a **long-lived channel access token** and copy it to `LINE_ACCESS_TOKEN`.
-3. Set the **Webhook URL** to `https://admin.mitra.clothing/webhooks/line`. Turn on **Use webhook**, then press **Verify**.
+3. Set the **Webhook URL** to `https://stock.mitra.clothing/webhooks/line`. Turn on **Use webhook**, then press **Verify**.
 4. In LINE Official Account Manager → Response settings, turn **off** auto-reply messages, so that staff answer from Mitra Stock.
 5. In the shop, set `CONTACT.lineOA` to the OA ID (e.g. `@mitra`). In Mitra Stock → More → Settings, enter it as well.
 
@@ -123,7 +123,7 @@ Every request is checked against LINE's signature (`X-Line-Signature`). Anything
 
 1. In [Meta for Developers](https://developers.facebook.com/), create a **Business** app and add **Messenger**. Connect Mitra's Facebook Page and generate a **Page access token**; copy it to `META_PAGE_TOKEN`. Copy the app's **App secret** (Settings → Basic) to `META_APP_SECRET`.
 2. Choose any long random word for `META_VERIFY_TOKEN`.
-3. Under Messenger → Webhooks, set the callback URL to `https://admin.mitra.clothing/webhooks/meta` with that verify token. Subscribe to `messages`, `messaging_postbacks` and `messaging_referrals`.
+3. Under Messenger → Webhooks, set the callback URL to `https://stock.mitra.clothing/webhooks/meta` with that verify token. Subscribe to `messages`, `messaging_postbacks` and `messaging_referrals`.
 4. Submit for **pages_messaging** permission (App Review) so that the app can message any customer, not only testers.
 5. In the shop, set `CONTACT.fbPage` to the page's username.
 
@@ -132,7 +132,7 @@ Messages are checked against `X-Hub-Signature-256`. Staff replies within 24 hour
 ```bash
 printf '%s' "$LINE_SECRET" | gcloud secrets create mitra-line-secret --data-file=-
 # …same for the other four, then:
-gcloud run services update mitra-stock --region asia-southeast1 \
+gcloud run services update mitra-stock --region europe-west1 \
   --set-secrets LINE_CHANNEL_SECRET=mitra-line-secret:latest,LINE_ACCESS_TOKEN=mitra-line-token:latest,META_APP_SECRET=mitra-meta-secret:latest,META_PAGE_TOKEN=mitra-meta-page:latest,META_VERIFY_TOKEN=mitra-meta-verify:latest
 ```
 
@@ -142,7 +142,7 @@ On every order event (`order.placed`, `order.paid`, `order.packed`, `order.shipp
 
 ## Connecting the shop (mitra.clothing)
 
-- **Catalogue:** `GET https://admin.mitra.clothing/api/public/catalog` returns every published design with `code`, `line`, `name {th,en}`, `desc {th,en}`, `price`, `images`, `video`, `runway` and `sizes [{s, available, few}]`.
+- **Catalogue:** `GET https://stock.mitra.clothing/api/public/catalog` returns every published design with `code`, `line`, `name {th,en}`, `desc {th,en}`, `price`, `images`, `video`, `runway` and `sizes [{s, available, few}]`.
 - **Orders:**
   - Endpoint: `POST /api/public/orders` with `{ items:[{code,size,qty}], customer:{name,phone,email,address}, method, shipping:'std'|'exp', buyerSaysPaid }`.
   - The reply is `{ no, total, status }`.

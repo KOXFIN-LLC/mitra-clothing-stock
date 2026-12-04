@@ -1,5 +1,5 @@
 // Mitra inventory — one small service for Google Cloud Run (and Koxfin).
-//   /                 the admin app (admin.mitra.clothing)
+//   /                 the admin app (stock.mitra.clothing)
 //   /api/...          admin API (signed-in owner or staff)
 //   /api/public/...   what the shop (mitra.clothing) uses: catalogue, orders
 // No framework: Node's own http module, so it starts fast and has almost nothing to patch.

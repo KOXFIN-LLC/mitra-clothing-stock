@@ -1,4 +1,4 @@
-/* Mitra Stock — admin app (admin.mitra.clothing). Thai first, English on one tap. */
+/* Mitra Stock — admin app (stock.mitra.clothing). Thai first, English on one tap. */
 (() => {
 'use strict';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -7,7 +7,7 @@ const baht = n => '฿' + Number(n || 0).toLocaleString('en-US');
 let LANG = localStorage.getItem('mitraStockLang') || 'th';
 const C = window.MitraCore; // the same rules the server uses (codes, label links)
 // label QR codes hold a link, so the phone's own camera (iPhone and Android) opens the item too
-const QR_BASE = window.MitraDemo ? 'https://admin.mitra.clothing' : location.origin;
+const QR_BASE = window.MitraDemo ? 'https://stock.mitra.clothing' : location.origin;
 const labelLink = (code, size) => `${QR_BASE}/s/${code}${size ? '/' + encodeURIComponent(size) : ''}`;
 
 /* ---------------- words ---------------- */
@@ -244,7 +244,7 @@ async function renderLogin() {
         <button class="btn block lgo">${setup ? t('create') : t('signin')}</button>
         <p class="lnote">${t('lgNote')}</p>
       </form>
-      <small class="lurl">admin.mitra.clothing</small>
+      <small class="lurl">stock.mitra.clothing</small>
     </main>
   </div>`;
   $('.peek').onclick = () => { const i = $('.login2 input[name=password]'); i.type = i.type === 'password' ? 'text' : 'password'; $('.peek').classList.toggle('on', i.type === 'text'); };
@@ -860,7 +860,7 @@ async function viewSettings(main) {
         <button class="btn sm">${I.plus}${t('addStaff')}</button></form></details>
       </div></section>` : ''}
       <section id="s-about"><h2>${t('stAbout')}</h2><div class="scard">
-        ${row('Mitra Stock', 'admin.mitra.clothing', `<span class="muted" style="font-size:12.5px">v2 · ${window.MitraDemo ? t('stDemo') : t('stLive')}</span>`)}
+        ${row('Mitra Stock', 'stock.mitra.clothing', `<span class="muted" style="font-size:12.5px">v2 · ${window.MitraDemo ? t('stDemo') : t('stLive')}</span>`)}
         ${row(t('stHelp'), t('stHelpSub'), '')}
       </div></section>
     </div>
